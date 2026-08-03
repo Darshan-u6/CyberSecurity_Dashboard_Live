@@ -10,7 +10,6 @@ import mysql.connector
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 import shutil
-import urllib.parse
 import tempfile
 from typing import Optional, List, Dict
 from fpdf import FPDF
