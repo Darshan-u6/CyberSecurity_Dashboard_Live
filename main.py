@@ -18,7 +18,7 @@ import uuid
 from passlib.context import CryptContext
 import shlex
 import ldap3
-from ldap3 import Server, Connection, ALL, NTLM
+from ldap3 import Server, Connection, ALL
 from ldap3.utils.conv import escape_filter_chars
 import uvicorn
 import json
