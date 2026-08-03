@@ -5,7 +5,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from pydantic import BaseModel
 import ssl, socket, subprocess, platform, ipaddress, os, csv, asyncio, sys
-from pathlib import Path
 import mysql.connector
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
