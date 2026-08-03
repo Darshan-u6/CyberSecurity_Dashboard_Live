@@ -319,15 +319,6 @@ def save_log_file(filename, content):
     except Exception as e:
         print(f"Error saving log file: {e}")
 
-def run_command(cmd_list):
-    try:
-        # Security: cmd_list is a list, reducing injection risk. 
-        # validate_target should be called before this on arguments.
-        result = subprocess.run(cmd_list, capture_output=True, text=True, timeout=300)
-        return result.stdout + result.stderr
-    except Exception as e:
-        return f"Error running command: {str(e)}"
-
 def run_command_stream(cmd_list):
     try:
         process = subprocess.Popen(
