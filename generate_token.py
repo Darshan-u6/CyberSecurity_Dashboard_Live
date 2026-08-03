@@ -2,7 +2,10 @@ from datetime import datetime, timedelta
 from jose import jwt
 import os
 
-SECRET_KEY = "CHANGE_THIS_IN_PRODUCTION_SECRET_KEY_12345"
+SECRET_KEY = os.environ.get("JWT_SECRET_KEY")
+if not SECRET_KEY:
+    raise ValueError("JWT_SECRET_KEY environment variable is not set.")
+
 ALGORITHM = "HS256"
 
 def create_token():
