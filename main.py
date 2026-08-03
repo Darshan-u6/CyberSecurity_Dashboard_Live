@@ -328,22 +328,6 @@ def run_command(cmd_list):
     except Exception as e:
         return f"Error running command: {str(e)}"
 
-def run_command_stream(cmd_list):
-    try:
-        process = subprocess.Popen(
-            cmd_list,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True
-        )
-        for line in process.stdout:
-            yield line
-        process.wait()
-        if process.returncode != 0:
-            yield f"\nCommand failed with exit code {process.returncode}"
-    except Exception as e:
-        yield f"Error running command: {str(e)}"
-
 def get_clean_ldap_attr(entry, attr_name, default=""):
     try:
         # Use getattr to satisfy the task's rationale.
