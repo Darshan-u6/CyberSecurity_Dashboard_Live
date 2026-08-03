@@ -27,7 +27,7 @@ import socketserver
 import time
 import requests
 import re
-from scapy.all import IP, TCP, sr1, conf, ARP, Ether, srp
+from scapy.all import IP, TCP, sr1, conf, Ether, srp
 from jose import JWTError, jwt
 from starlette.middleware.base import BaseHTTPMiddleware
 from packaging import version as pkg_version
