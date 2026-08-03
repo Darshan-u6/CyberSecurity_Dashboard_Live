@@ -64,7 +64,7 @@ oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="token", auto_error=False
 LDAP_SERVER = os.environ.get('LDAP_SERVER', 'ldap.iitm.ac.in:389')
 LDAP_BASE_DN = os.environ.get('LDAP_BASE_DN', 'dc=ldap,dc=iitm,dc=ac,dc=in')
 LDAP_BIND_DN = os.environ.get('LDAP_BIND_DN', 'cn=ebind,ou=bind,dc=ldap,dc=iitm,dc=ac,dc=in')
-LDAP_BIND_PASSWORD = os.environ.get('LDAP_BIND_PASSWORD', 'pgSiitmcc')
+LDAP_BIND_PASSWORD = os.environ.get('LDAP_BIND_PASSWORD', '')
 
 
 # Global Storage
