@@ -23,7 +23,6 @@ from ldap3.utils.conv import escape_filter_chars
 import uvicorn
 import json
 import threading
-import socketserver
 import time
 import requests
 import re
