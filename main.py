@@ -483,11 +483,15 @@ async def login_for_access_token(form_data: LoginModel):
     )
     return {"access_token": access_token, "token_type": "bearer", "user_details": user}
 
+_THREAT_FEED_CACHE = set()
+_THREAT_FEED_LAST_LOAD_TIME = 0.0
+
 def check_threat_intel_feeds(target):
     """
     Checks the target against public threat feeds (e.g. URLHaus).
     Simple caching to avoid abuse.
     """
+    global _THREAT_FEED_CACHE, _THREAT_FEED_LAST_LOAD_TIME
     findings = []
     feed_path = "threat_feed_cache.txt"
     try:
@@ -507,16 +511,22 @@ def check_threat_intel_feeds(target):
             except: pass # Fail silently, use cache if exists
             
         if os.path.exists(feed_path):
-            with open(feed_path, "r") as f:
-                for line in f:
-                    if line.startswith("#"): continue
-                    # Format: 127.0.0.1  malicious.com
-                    parts = line.strip().split()
-                    if len(parts) >= 2:
-                        domain = parts[1].strip()
-                        if target == domain:
-                            findings.append({"severity": "Critical", "tool": "Threat Intel", "message": f"Target {target} found in URLHaus Blocklist (Malware Distribution)", "timestamp": datetime.now().strftime("%H:%M:%S")})
-                            return findings
+            mtime = os.path.getmtime(feed_path)
+            if mtime > _THREAT_FEED_LAST_LOAD_TIME:
+                new_cache = set()
+                with open(feed_path, "r") as f:
+                    for line in f:
+                        if line.startswith("#"): continue
+                        # Format: 127.0.0.1  malicious.com
+                        parts = line.strip().split()
+                        if len(parts) >= 2:
+                            new_cache.add(parts[1].strip())
+                _THREAT_FEED_CACHE = new_cache
+                _THREAT_FEED_LAST_LOAD_TIME = mtime
+
+            if target in _THREAT_FEED_CACHE:
+                findings.append({"severity": "Critical", "tool": "Threat Intel", "message": f"Target {target} found in URLHaus Blocklist (Malware Distribution)", "timestamp": datetime.now().strftime("%H:%M:%S")})
+                return findings
     except Exception as e:
         findings.append({"severity": "Info", "tool": "Threat Intel", "message": f"Feed Lookup Error: {str(e)}", "timestamp": datetime.now().strftime("%H:%M:%S")})
         
