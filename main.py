@@ -2791,10 +2791,6 @@ def generate_compliance_pdf_report(target, data_input):
     pdf.output(report_path)
     return report_path
 
-def generate_generic_pdf_report(target, data_input, scan_type):
-    # Route all generic generation to the enhanced professional enterprise format.
-    return generate_professional_pdf_report(target, data_input=data_input, title=f"{scan_type} Assessment Report")
-
 
 @app.get("/download-log/{filename}")
 def download_log(filename: str, user: dict = Depends(get_current_admin)):
