@@ -1413,7 +1413,11 @@ def get_logs(filter_date: str = None, user: dict = Depends(get_current_user)):
         if system == "linux" and os.path.exists('/var/log/syslog'):
              cmd = ['tail', '-n', '20', '/var/log/syslog']
              res = subprocess.run(cmd, capture_output=True, text=True)
-             local_logs = res.stdout
+             lines = res.stdout.splitlines()
+             if filter_date:
+                 local_logs = [line for line in lines if filter_date in line]
+             else:
+                 local_logs = lines
     except:
         local_logs = "Could not fetch system logs."
         
