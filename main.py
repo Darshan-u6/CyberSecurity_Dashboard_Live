@@ -2754,43 +2754,6 @@ def generate_professional_pdf_report(target, data_input=None, title="Security As
     pdf.output(report_path)
     return report_path
 
-def generate_compliance_pdf_report(target, data_input):
-    os.makedirs("reports", exist_ok=True)
-    safe_target = "".join(c for c in target if c.isalnum() or c in ".-_")
-    
-    pdf = ProfessionalPDF()
-    pdf.alias_nb_pages()
-    pdf.add_page()
-    
-    pdf.ln(40)
-    pdf.set_font("Arial", 'B', 24)
-    pdf.cell(0, 15, "IIT Madras Cybersecurity Standardization & Compliance Audit", 0, 1, 'C')
-    pdf.set_font("Arial", '', 14)
-    pdf.cell(0, 10, f"Target: {target}", 0, 1, 'C')
-    pdf.cell(0, 10, f"Date: {datetime.now().strftime('%d %B %Y')}", 0, 1, 'C')
-    
-    pdf.ln(20)
-    pdf.chapter_title("Audit Summary")
-    
-    log_content = "".join(str(x) for x in data_input)
-    
-    # Simple parse for Compliance keywords
-    score_match = re.search(r"Score: (\d+)", log_content)
-    score = score_match.group(1) if score_match else "N/A"
-    
-    pdf.set_font("Arial", 'B', 12)
-    pdf.cell(0, 10, f"Compliance Score: {score}/100", 0, 1)
-    pdf.ln(5)
-    
-    pdf.chapter_title("Detailed Logs")
-    pdf.set_font("Courier", '', 9)
-    safe_content = log_content.encode('latin-1', 'replace').decode('latin-1')
-    pdf.multi_cell(0, 5, safe_content)
-    
-    report_path = f"reports/Report_{safe_target}_Compliance.pdf"
-    pdf.output(report_path)
-    return report_path
-
 def generate_generic_pdf_report(target, data_input, scan_type):
     # Route all generic generation to the enhanced professional enterprise format.
     return generate_professional_pdf_report(target, data_input=data_input, title=f"{scan_type} Assessment Report")
