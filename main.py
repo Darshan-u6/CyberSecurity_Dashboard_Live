@@ -2,7 +2,7 @@ from fastapi import FastAPI, Query, UploadFile, File, Form, Depends, HTTPExcepti
 from fastapi.responses import RedirectResponse, StreamingResponse, FileResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel
 import ssl, socket, subprocess, platform, ipaddress, os, csv, asyncio, sys
 from pathlib import Path
