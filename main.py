@@ -13,6 +13,7 @@ import shutil
 import urllib.parse
 import tempfile
 from typing import Optional, List, Dict
+from collections import deque
 from fpdf import FPDF
 import uuid
 from passlib.context import CryptContext
@@ -259,10 +260,11 @@ async def get_current_user_for_download(
 def check_rate_limit(user_id: str):
     now = time.time()
     if user_id not in RATE_LIMIT_STORE:
-        RATE_LIMIT_STORE[user_id] = []
+        RATE_LIMIT_STORE[user_id] = deque()
     
     # Remove old requests (window: 1 minute)
-    RATE_LIMIT_STORE[user_id] = [t for t in RATE_LIMIT_STORE[user_id] if now - t < 60]
+    while RATE_LIMIT_STORE[user_id] and now - RATE_LIMIT_STORE[user_id][0] >= 60:
+        RATE_LIMIT_STORE[user_id].popleft()
     
     if len(RATE_LIMIT_STORE[user_id]) > 30: # Max 30 requests per minute
         raise HTTPException(status_code=429, detail="Rate limit exceeded")
