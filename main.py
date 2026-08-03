@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 import shutil
 import urllib.parse
 import tempfile
-from typing import Optional, List, Dict
+from typing import Optional, List
 from fpdf import FPDF
 import uuid
 from passlib.context import CryptContext
