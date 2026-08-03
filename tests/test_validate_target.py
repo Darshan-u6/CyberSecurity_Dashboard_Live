@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 # Mock dependencies that are not available in the environment
 mock_modules = [
     'mysql', 'mysql.connector', 'fpdf', 'passlib', 'passlib.context',
-    'ldap3', 'ldap3.utils', 'ldap3.utils.conv', 'requests', 'scapy', 'scapy.all', 'jose', 'packaging'
+    'ldap3', 'ldap3.utils', 'ldap3.utils.conv', 'requests', 'scapy', 'scapy.all', 'packaging'
 ]
 
 for module in mock_modules:
